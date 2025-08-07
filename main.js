@@ -1,9 +1,9 @@
-const panoramaImage = new PANOLENS.ImagePanorama("images/image1.jpeg");
+const panoramaImage = new PANOLENS.ImagePanorama("images/hd-data-center.jpg");
 const imageContainer = document.querySelector(".image-container");
 
 const viewer = new PANOLENS.Viewer({
   container: imageContainer,
-  autoRotate: true,
+  autoRotate: false,
   autoRotateSpeed: 0.3,
   controlBar: false,
 });
