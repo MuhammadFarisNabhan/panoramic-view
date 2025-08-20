@@ -1,0 +1,26 @@
+version: "3"
+
+# ----------------------------
+# NETWORKS
+#
+networks:
+  web_network:
+    driver: bridge
+
+# ----------------------------
+# CONTAINERS
+#
+services:
+  panoramic: 
+    container_name: panoramic
+    restart: always
+    env_file: .env
+    build: 
+      context: ../../
+      dockerfile: Dockerfile
+    volumes: 
+      - ${VOL_ROOT}/app:/usr/share/nginx/html:ro
+    networks:
+      - web_network
+    ports:
+      - "8585:80"

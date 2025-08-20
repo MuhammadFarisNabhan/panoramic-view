@@ -1,0 +1,106 @@
+body {
+  margin: 0;
+}
+
+.main-container {
+  display: flex;
+  height: 100vh;
+  align-items: center;
+  background: #111;
+}
+
+.main-container .image-container {
+  /* flex: 1; */
+  height: 100%;
+
+  position: fixed;
+  width: 100%;
+}
+
+.main-container h1 {
+  flex: 1;
+  text-align: center;
+  color: #fff;
+  font-family: "Raleway", sans-serif;
+  text-transform: uppercase;
+  font-size: 60px;
+  font-weight: 800;
+  letter-spacing: 10px;
+
+  z-index: 100;
+  text-shadow: 2px 16px 16px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+#tooltip {
+  position: absolute;
+  display: none;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  border-radius: 5px;
+  max-width: 200px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#desc-container, 
+#desc-switch, 
+#desc-kvm,
+#desc-server,
+#desc-storage,
+#desc-pac-inrow {
+  max-width: 500px;
+  max-height: 500px;
+  min-width: 200px;
+  min-height: 250px;
+  padding:15px;
+  background: #fff;
+  color: #000;
+  border-radius: 3px;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+#desc-container > iframe{
+  border: none;
+  width:100%;
+  height: auto;
+  padding:15px;
+}
+
+#desc-switch > img,
+#desc-kvm > img,
+#desc-server > img,
+#desc-storage > img,
+#desc-pac-inrow > img
+{
+  width: 200px;
+  height: auto;
+  float: left;
+  margin-right: 10px;
+}
+
+
+
+.title {
+  font-size: 1.5em;
+  text-align: center;
+  padding: 5px;
+}
+
+.text {
+  padding: 0 20px 20px 20px;
+}
+
+p.change-server {
+  color: #b4b4b4;
+  font-weight: bolder;
+  text-decoration: underline;
+  transition: all ease-in-out;
+}
+
+p.change-server:hover{
+  color: #5f5da1;
+  font-weight: bolder;
+}

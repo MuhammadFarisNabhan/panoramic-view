@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Multi Panorama dengan Panolens</title>
+  <!-- <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/panolens@0.12.0/build/panolens.min.js"></script> -->
+  <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/three.js/105/three.min.js"
+      integrity="sha512-uWKImujbh9CwNa8Eey5s8vlHDB4o1HhrVszkympkm5ciYTnUEQv3t4QHU02CUqPtdKTg62FsHo12x63q6u0wmg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="js/panolens.min.js"></script>
+  <style>
+    body { margin: 0; }
+    #container { width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="container"></div>
+
+  <script>
+    // Buat viewer
+    const viewer = new PANOLENS.Viewer({
+      container: document.querySelector("#container"),
+      output: 'console'
+    });
+
+    // Buat beberapa panorama
+    const panorama1 = new PANOLENS.ImagePanorama('images/rooms/server.png'); // server
+    const panorama2 = new PANOLENS.ImagePanorama('images/rooms/containment.png'); // containment
+    const panorama3 = new PANOLENS.ImagePanorama('images/rooms/meeting.jpg'); // meeting 
+    const panorama4 = new PANOLENS.ImagePanorama('images/rooms/fss.png'); // fss 
+    const panorama5 = new PANOLENS.ImagePanorama('images/rooms/lobby.jpg'); // lobby
+    const panorama6 = new PANOLENS.ImagePanorama('images/rooms/warehouse.jpg'); // warehouse
+
+
+    // Tambahkan ke viewer
+    viewer.add(panorama1, panorama2, panorama3);
+
+    // Pindah panorama manual
+    panorama1.link(panorama2, new THREE.Vector3(5000, 0, 0));
+    panorama2.link(panorama3, new THREE.Vector3(5000, 0, 0));
+    panorama2.link(panorama1, new THREE.Vector3(-5000, 0, 0));
+    panorama3.link(panorama2, new THREE.Vector3(-5000, 0, 0));
+
+    // Load panorama pertama
+    viewer.setPanorama(panorama1);
+  </script>
+</body>
+</html>

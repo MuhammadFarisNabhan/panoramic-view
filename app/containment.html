@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Containment Room</title>
+  <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/three.js/105/three.min.js"
+      integrity="sha512-uWKImujbh9CwNa8Eey5s8vlHDB4o1HhrVszkympkm5ciYTnUEQv3t4QHU02CUqPtdKTg62FsHo12x63q6u0wmg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="js/panolens.min.js"></script>
+  <style>
+    /* body { 
+        margin: 0;
+        overflow: hidden;
+    } */
+    html, body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+    }
+
+    #container {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: fixed; /* Gunakan fixed untuk memaksa penuh layar */
+    top: 0;
+    left: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="container"></div>
+
+  <script>
+    // Buat viewer
+    const viewer = new PANOLENS.Viewer({
+      container: document.querySelector("#container"),
+      output: 'console'
+    });
+
+    // Buat beberapa panorama    
+    const panorama = new PANOLENS.ImagePanorama('images/rooms/containment_new_1.png'); // containment
+
+    // Tambahkan ke viewer
+    viewer.add(panorama);
+
+    // Load panorama pertama
+    viewer.setPanorama(panorama);
+  </script>
+</body>
+</html>
