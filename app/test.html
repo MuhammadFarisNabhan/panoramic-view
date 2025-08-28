@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Collapse Sederhana</title>
+<style>
+  /* --- Variabel & reset ringan (dinamespace agar tidak bentrok) --- */
+  .collapses {
+    --bg: #0f172a;         /* latar */
+    --card: #111827;       /* panel */
+    --ink: #e5e7eb;        /* teks */
+    --muted: #9ca3af;      /* teks sekunder */
+    --ring: #334155;       /* garis/border */
+    --accent: #22d3ee;     /* aksen fokus */
+    --radius: 14px;
+    --pad: 14px 16px;
+    max-width: 760px;
+    margin: 24px auto;
+    padding: 0 12px;
+    color: var(--ink);
+    font: 14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+  }
+  .collapse {
+    background: var(--card);
+    border: 1px solid var(--ring);
+    border-radius: var(--radius);
+    margin: 10px 0;
+    overflow: clip; /* cegah overflow sudut saat animasi */
+    box-shadow: 0 8px 24px rgba(0,0,0,.25);
+  }
+  .collapse__toggle {
+    width: 100%;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+    padding: var(--pad);
+    background: transparent;
+    color: inherit;
+    border: 0;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .collapse__title {
+    font-weight: 600;
+  }
+  .collapse__subtitle {
+    font-size: 12px; color: var(--muted); display:block;
+  }
+  .chevron {
+    width: 18px; height: 18px; flex: 0 0 auto;
+    transition: transform .25s ease;
+  }
+  .collapse[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+
+  .collapse__content {
+    height: 0;            /* kunci awal tertutup */
+    overflow: hidden;
+    transition: height .28s ease;
+    border-top: 1px solid var(--ring);
+    background: linear-gradient(to bottom, rgba(255,255,255,.02), transparent 24%);
+  }
+  .collapse__inner {
+    padding: var(--pad);
+  }
+
+  /* Fokus jelas untuk keyboard */
+  .collapse__toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: calc(var(--radius) - 2px);
+  }
+
+  /* Contoh isi */
+  .demo-list { margin: 0; padding-left: 18px }
+</style>
+</head>
+<body>
+
+<div class="collapses" data-accordion="true"><!-- ubah ke true untuk mode accordion -->
+  <section class="collapse" aria-expanded="false">
+    <button
+      id="c1-btn"
+      class="collapse__toggle"
+      aria-expanded="false"
+      aria-controls="c1-panel"
+    >
+      <span>
+        <span class="collapse__title">Informasi Umum</span>
+        <span class="collapse__subtitle">Ringkasan singkat</span>
+      </span>
+      <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div id="c1-panel" class="collapse__content" role="region" aria-labelledby="c1-btn">
+      <div class="collapse__inner">
+        <p>Ini adalah isi konten yang bisa disembunyikan. Panjangnya bebas.</p>
+        <ul class="demo-list">
+          <li>Point A</li>
+          <li>Point B</li>
+          <li>Point C</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="collapse" aria-expanded="false">
+    <button
+      id="c2-btn"
+      class="collapse__toggle"
+      aria-expanded="false"
+      aria-controls="c2-panel"
+    >
+      <span>
+        <span class="collapse__title">Pengaturan</span>
+        <span class="collapse__subtitle">Preferensi & opsi</span>
+      </span>
+      <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div id="c2-panel" class="collapse__content" role="region" aria-labelledby="c2-btn">
+      <div class="collapse__inner">
+        <p>Letakkan form, toggle, atau teks di sini.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="collapse" aria-expanded="false">
+    <button
+      id="c3-btn"
+      class="collapse__toggle"
+      aria-expanded="false"
+      aria-controls="c3-panel"
+    >
+      <span>
+        <span class="collapse__title">Log Aktivitas</span>
+        <span class="collapse__subtitle">Terbaru</span>
+      </span>
+      <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div id="c3-panel" class="collapse__content" role="region" aria-labelledby="c3-btn">
+      <div class="collapse__inner">
+        <p>Baris log…</p>
+        <p>Baris log lagi…</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // Util: buka panel dengan animasi tinggi fleksibel
+  function openPanel(section, content) {
+    section.setAttribute('aria-expanded', 'true');
+    const btn = section.querySelector('.collapse__toggle');
+    btn.setAttribute('aria-expanded', 'true');
+
+    content.style.height = content.scrollHeight + 'px';
+    content.addEventListener('transitionend', function tidy(e) {
+      if (e.propertyName === 'height') {
+        content.style.height = 'auto'; // biar responsif terhadap isi dinamis
+        content.removeEventListener('transitionend', tidy);
+      }
+    });
+  }
+
+  // Tutup panel
+  function closePanel(section, content) {
+    section.setAttribute('aria-expanded', 'false');
+    const btn = section.querySelector('.collapse__toggle');
+    btn.setAttribute('aria-expanded', 'false');
+
+    // dari 'auto' → nilai piksel dulu agar transisi halus
+    content.style.height = content.scrollHeight + 'px';
+    // force reflow
+    void content.offsetHeight;
+    content.style.height = '0px';
+  }
+
+  // Toggle panel
+  function togglePanel(section) {
+    const content = section.querySelector('.collapse__content');
+    const expanded = section.getAttribute('aria-expanded') === 'true';
+    expanded ? closePanel(section, content) : openPanel(section, content);
+  }
+
+  // Init
+  (function initCollapses(){
+    const container = document.querySelector('.collapses');
+    const accordion = container?.getAttribute('data-accordion') === 'true';
+    const sections = [...document.querySelectorAll('.collapse')];
+
+    // Set tinggi awal jika ada yang default terbuka (aria-expanded="true")
+    sections.forEach(sec => {
+      const content = sec.querySelector('.collapse__content');
+      const btn = sec.querySelector('.collapse__toggle');
+
+      // Klik
+      btn.addEventListener('click', () => {
+        if (accordion && sec.getAttribute('aria-expanded') !== 'true') {
+          // tutup yang lain
+          sections.forEach(other => {
+            if (other !== sec && other.getAttribute('aria-expanded') === 'true') {
+              closePanel(other, other.querySelector('.collapse__content'));
+            }
+          });
+        }
+        togglePanel(sec);
+      });
+
+      // Keyboard: Space/Enter juga toggle (button sudah handle, ini cadangan)
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          btn.click();
+        }
+      });
+
+      // Jika markup ditandai terbuka, set ke auto
+      if (sec.getAttribute('aria-expanded') === 'true') {
+        btn.setAttribute('aria-expanded', 'true');
+        content.style.height = 'auto';
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>

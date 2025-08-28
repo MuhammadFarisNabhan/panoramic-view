@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Containment Room</title>
+  <title>Generator Room</title>
   <script
       src="https://cdnjs.cloudflare.com/ajax/libs/three.js/105/three.min.js"
       integrity="sha512-uWKImujbh9CwNa8Eey5s8vlHDB4o1HhrVszkympkm5ciYTnUEQv3t4QHU02CUqPtdKTg62FsHo12x63q6u0wmg=="
@@ -10,6 +10,7 @@
       referrerpolicy="no-referrer"
     ></script>
     <script src="js/panolens.min.js"></script>
+    <link rel="stylesheet" href="style2.css">  
   <style>
     body { 
         margin: 0;
@@ -21,18 +22,72 @@
 <body>
   <div id="container"></div>
 
+  <div id="info-box" style="border-radius: 7px;">    
+    <div style="width:100%; height:100%; overflow:hidden;border-radius:7px;">
+      <iframe 
+        src="https://styre.dev.otka.co.id/board-12/d/generator-room/genset-room?kiosk=1&theme=light"                
+        style="width:calc(100% + 25px); height:calc(100% + 125px); 
+           border:0; transform:translate(-10px,-60px); 
+           border-radius:7px;">        
+      </iframe>    
+    </div>
+  </div>
+
+    <!-- generator 1 -->
+    <div id="desc-1" class="hovercard">
+      <h3 class="title">Generator 1</h3>
+      <div class="centered">
+        <div class="text">
+          <div class="row">
+            <span class="label">Daya Masuk:</span>
+            <span id="masuk" class="text-item">62 kW</span>
+          </div>
+          <div class="row">
+            <span class="label">Daya Terpakai:</span>
+            <span id="terpakai" class="text-item">20 kW</span>
+          </div>
+          <div class="row">
+            <span class="label">Suhu:</span>
+            <span id="suhu" class="text-item">23°C</span>
+          </div>
+          <div class="row">
+            <span class="label">Kelembapan:</span>
+            <span id="kelembapan" class="text-item">75%H</span>
+          </div>
+        </div>
+      </div>
+      <a href="https://styre.dev.otka.co.id/board-12/d/ae403b5d-86fd-496e-b036-19b531067416/containment?orgId=1&from=now-6h&to=now&timezone=browser&var-CONTAINMENT=CAC_1&tab=transformations" target="_blank" class="info">Lebih lanjut...</a>
+    </div>
+
+
   <script>
     // Buat viewer
     const viewer = new PANOLENS.Viewer({
       container: document.querySelector("#container"),
-      output: 'console'
+      output: 'console',
+      initialYaw: Math.PI / 2,
+      initialPitch: 90,
+      initialFov: 75,
+      autoRotate: false
     });
 
     // Buat beberapa panorama    
     const panorama = new PANOLENS.ImagePanorama('images/rooms/generator.png'); // containment
 
+    panorama.addEventListener('enter-fade-start', () => {
+      viewer.tweenControlCenter(new THREE.Vector3(4500,-500,-4000), 2000);
+    });
+
     // Tambahkan ke viewer
     viewer.add(panorama);
+
+    const infospot = new PANOLENS.Infospot(550, PANOLENS.DataImage.Info);
+    infospot.position.set(4500,-650,-3850);
+
+    const desc_1 = document.getElementById('desc-1');
+    infospot.addHoverElement(desc_1, 200);
+    
+    panorama.add(infospot);
 
     // Load panorama pertama
     viewer.setPanorama(panorama);

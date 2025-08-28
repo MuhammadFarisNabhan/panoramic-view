@@ -10,46 +10,249 @@
       referrerpolicy="no-referrer"
     ></script>
     <script src="js/panolens.min.js"></script>
-  <style>
-    /* body { 
-        margin: 0;
-        overflow: hidden;
-    } */
-    html, body {
-        margin: 0;
-        padding: 0;
-        overflow: hidden;
-        width: 100%;
-        height: 100%;
-    }
-
-    #container {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    position: fixed; /* Gunakan fixed untuk memaksa penuh layar */
-    top: 0;
-    left: 0;
-    }
-  </style>
+    <link rel="stylesheet" href="style2.css">  
 </head>
 <body>
-  <div id="container"></div>
+  <div class="collapses" data-accordion="true" style="position: absolute;">
+    <section class="collapse" aria-expanded="false">
+      <button
+        id="c1-btn"
+        class="collapse__toggle"
+        aria-expanded="false"
+        aria-controls="c1-panel"
+      >
+        <span>
+          <span class="collapse__title">Informasi Umum</span>
+          <span class="collapse__subtitle">Ringkasan singkat</span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div id="c1-panel" class="collapse__content" role="region" aria-labelledby="c1-btn">
+        <div class="collapse__inner" style="width:100%; height:100%; border-top-left-radius: none;">
+          <iframe         
+            src="https://styre.dev.otka.co.id/board-12/d/containment-room/containment-room?var-CONT_ID=10&kiosk=1&theme=light" style="width:calc(100% + 25px); border-top-left-radius: none;">        
+          </iframe>    
+        </div>
+      </div>
+    </section>
+  </div>
 
+  <div class="main-container">    
+    <div id="container"></div>
+  </div>
+    
+  <!-- container 1 -->
+  <div id="desc-1" class="hovercard">
+    <h3 class="title">Containment 1</h3>
+    <div class="centered">
+      <div class="text">
+        <div class="row">
+          <span class="label">Daya Masuk:</span>
+          <span id="masuk" class="text-item">62 kW</span>
+        </div>
+        <div class="row">
+          <span class="label">Daya Terpakai:</span>
+          <span id="terpakai" class="text-item">20 kW</span>
+        </div>
+        <div class="row">
+          <span class="label">Suhu:</span>
+          <span id="suhu" class="text-item">23°C</span>
+        </div>
+        <div class="row">
+          <span class="label">Kelembapan:</span>
+          <span id="kelembapan" class="text-item">75%H</span>
+        </div>
+      </div>
+    </div>
+    <a href="https://styre.dev.otka.co.id/board-12/d/ae403b5d-86fd-496e-b036-19b531067416/containment?orgId=1&from=now-6h&to=now&timezone=browser&var-CONTAINMENT=CAC_1&tab=transformations" target="_blank" class="info">Lebih lanjut...</a>
+  </div>
+
+  <!-- container 2 -->  
+  <div id="desc-2" class="hovercard">
+    <h3 class="title">Containment 2</h3>
+    <div class="centered">
+      <div class="text">
+        <div class="row">
+          <span class="label">Daya Masuk:</span>
+          <span id="masuk" class="text-item">62 kW</span>
+        </div>
+        <div class="row">
+          <span class="label">Daya Terpakai:</span>
+          <span id="terpakai" class="text-item">20 kW</span>
+        </div>
+        <div class="row">
+          <span class="label">Suhu:</span>
+          <span id="suhu" class="text-item">23°C</span>
+        </div>
+        <div class="row">
+          <span class="label">Kelembapan:</span>
+          <span id="kelembapan" class="text-item">75%H</span>
+        </div>
+      </div>
+    </div>
+    <a href="https://styre.dev.otka.co.id/board-12/d/ae403b5d-86fd-496e-b036-19b531067416/containment?orgId=1&from=now-6h&to=now&timezone=browser&var-CONTAINMENT=CAC_1" class="info">Lebih lanjut...</a>
+  </div>
+
+  <!-- container 3 -->
+  <div id="desc-3" class="hovercard">
+    <h3 class="title">Containment 3</h3>
+    <div class="centered">
+      <div class="text">
+        <div class="row">
+          <span class="label">Daya Masuk:</span>
+          <span id="masuk" class="text-item">62 kW</span>
+        </div>
+        <div class="row">
+          <span class="label">Daya Terpakai:</span>
+          <span id="terpakai" class="text-item">20 kW</span>
+        </div>
+        <div class="row">
+          <span class="label">Suhu:</span>
+          <span id="suhu" class="text-item">23°C</span>
+        </div>
+        <div class="row">
+          <span class="label">Kelembapan:</span>
+          <span id="kelembapan" class="text-item">75%H</span>
+        </div>
+      </div>
+    </div>
+    <a href="https://styre.dev.otka.co.id/board-12/d/ae403b5d-86fd-496e-b036-19b531067416/containment?orgId=1&from=now-6h&to=now&timezone=browser&var-CONTAINMENT=CAC_1" class="info">Lebih lanjut...</a>
+  </div>
+
+  <!-- COLLAPSES -->
+  <script>
+    // Util: buka panel dengan animasi tinggi fleksibel
+    function openPanel(section, content) {
+      section.setAttribute('aria-expanded', 'true');
+      const btn = section.querySelector('.collapse__toggle');
+      btn.setAttribute('aria-expanded', 'true');
+  
+      content.style.height = content.scrollHeight + 'px';
+      content.addEventListener('transitionend', function tidy(e) {
+        if (e.propertyName === 'height') {
+          content.style.height = 'auto'; // biar responsif terhadap isi dinamis
+          content.removeEventListener('transitionend', tidy);
+        }
+      });
+    }
+  
+    // Tutup panel
+    function closePanel(section, content) {
+      section.setAttribute('aria-expanded', 'false');
+      const btn = section.querySelector('.collapse__toggle');
+      btn.setAttribute('aria-expanded', 'false');
+  
+      // dari 'auto' → nilai piksel dulu agar transisi halus
+      content.style.height = content.scrollHeight + 'px';
+      // force reflow
+      void content.offsetHeight;
+      content.style.height = '0px';
+    }
+  
+    // Toggle panel
+    function togglePanel(section) {
+      const content = section.querySelector('.collapse__content');
+      const expanded = section.getAttribute('aria-expanded') === 'true';
+      expanded ? closePanel(section, content) : openPanel(section, content);
+    }
+  
+    // Init
+    (function initCollapses(){
+      const container = document.querySelector('.collapses');
+      const accordion = container?.getAttribute('data-accordion') === 'true';
+      const sections = [...document.querySelectorAll('.collapse')];
+  
+      // Set tinggi awal jika ada yang default terbuka (aria-expanded="true")
+      sections.forEach(sec => {
+        const content = sec.querySelector('.collapse__content');
+        const btn = sec.querySelector('.collapse__toggle');
+  
+        // Klik
+        btn.addEventListener('click', () => {
+          if (accordion && sec.getAttribute('aria-expanded') !== 'true') {
+            // tutup yang lain
+            sections.forEach(other => {
+              if (other !== sec && other.getAttribute('aria-expanded') === 'true') {
+                closePanel(other, other.querySelector('.collapse__content'));
+              }
+            });
+          }
+          togglePanel(sec);
+        });
+  
+        // Keyboard: Space/Enter juga toggle (button sudah handle, ini cadangan)
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            btn.click();
+          }
+        });
+  
+        // Jika markup ditandai terbuka, set ke auto
+        if (sec.getAttribute('aria-expanded') === 'true') {
+          btn.setAttribute('aria-expanded', 'true');
+          content.style.height = 'auto';
+        }
+      });
+    })();
+  </script>
+  
+  <!-- PANORAMA -->
   <script>
     // Buat viewer
     const viewer = new PANOLENS.Viewer({
       container: document.querySelector("#container"),
-      output: 'console'
-    });
+      // output: 'console',
+      initialYaw: Math.PI / 2,
+      initialPitch: 90,
+      initialFov: 75,
+      autoRotate: false,      
+    });    
 
-    // Buat beberapa panorama    
     const panorama = new PANOLENS.ImagePanorama('images/rooms/containment_new_1.png'); // containment
 
-    // Tambahkan ke viewer
+    panorama.addEventListener('enter-fade-start', () => {
+      viewer.tweenControlCenter(new THREE.Vector3(-1500,-500,-4000), 2000);
+    });
+
     viewer.add(panorama);
 
-    // Load panorama pertama
+    const infospot = new PANOLENS.Infospot(350, PANOLENS.DataImage.Info);
+    infospot.position.set(-1500,-500,-4000);
+    
+    const desc_1 = document.getElementById('desc-1')
+    infospot.addHoverElement(desc_1, 200);
+
+    const infospot2 = new PANOLENS.Infospot(750, PANOLENS.DataImage.Info);
+    infospot2.position.set(-9650,-500,5000);
+
+    const desc_2 = document.getElementById('desc-2')
+    infospot2.addHoverElement(desc_2, 200);
+    
+    const infospot3 = new PANOLENS.Infospot(750, PANOLENS.DataImage.Info);
+    infospot3.position.set(8650,-1200,1200);
+
+    const desc_3 = document.getElementById('desc-3')
+    infospot3.addHoverElement(desc_3, 200);
+    
+     // Paksa semua kartu tampil saat panorama aktif
+    panorama.addEventListener('enter', () => {
+      ['desc-1','desc-2','desc-3'].forEach(id => document.getElementById(id).classList.add('show'));
+      [infospot, infospot2, infospot3].forEach(s => s.show());
+    });
+
+    // Jika Panolens mencoba sembunyikan saat mouse keluar, paksa tampil lagi
+    [[infospot,'desc-1'], [infospot2,'desc-2'], [infospot3,'desc-3']].forEach(([spot, id]) => {
+      const el = document.getElementById(id);
+      spot.addEventListener('hoverleave', () => el.classList.add('show'));
+    });
+
+    panorama.add(infospot);
+    panorama.add(infospot2);
+    panorama.add(infospot3);
+
     viewer.setPanorama(panorama);
   </script>
 </body>
